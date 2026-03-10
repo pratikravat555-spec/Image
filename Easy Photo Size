@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Free Image Tools</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+text-align:center;
+}
+
+header{
+background:#020617;
+padding:20px;
+font-size:28px;
+color:#38bdf8;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.tool{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+margin-top:10px;
+padding:8px 15px;
+background:#38bdf8;
+border:none;
+cursor:pointer;
+}
+
+input{
+margin-top:10px;
+}
+
+img{
+margin-top:15px;
+max-width:100%;
+}
+
+.ad{
+background:#111;
+padding:15px;
+margin:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>🖼 Free Image Tools</header>
+
+<div class="ad">
+Ad Space (Add Google AdSense)
+</div>
+
+<div class="container">
+
+<!-- IMAGE RESIZER -->
+
+<div class="tool">
+
+<h3>🖼 Image Resizer</h3>
+
+<input type="file" id="resizeUpload"><br>
+
+Width <input type="number" id="width"><br>
+
+Height <input type="number" id="height"><br>
+
+<button onclick="resizeImage()">Resize</button>
+
+<br>
+
+<a id="resizeDownload" style="display:none">Download</a>
+
+<img id="resizePreview">
+
+</div>
+
+
+<!-- IMAGE COMPRESSOR -->
+
+<div class="tool">
+
+<h3>🗜 Image Compressor</h3>
+
+<input type="file" id="compressUpload"><br>
+
+<button onclick="compressImage()">Compress</button>
+
+<br>
+
+<a id="compressDownload" style="display:none">Download</a>
+
+<img id="compressPreview">
+
+</div>
+
+
+<!-- JPG TO PNG -->
+
+<div class="tool">
+
+<h3>🔄 JPG to PNG</h3>
+
+<input type="file" id="convertUpload"><br>
+
+<button onclick="convertImage()">Convert</button>
+
+<br>
+
+<a id="convertDownload" style="display:none">Download</a>
+
+<img id="convertPreview">
+
+</div>
+
+</div>
+
+
+<script>
+
+function resizeImage(){
+
+let file=document.getElementById("resizeUpload").files[0]
+let width=document.getElementById("width").value
+let height=document.getElementById("height").value
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+let img=new Image()
+img.src=e.target.result
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+let ctx=canvas.getContext("2d")
+
+canvas.width=width
+canvas.height=height
+
+ctx.drawImage(img,0,0,width,height)
+
+let url=canvas.toDataURL("image/jpeg")
+
+document.getElementById("resizePreview").src=url
+
+let d=document.getElementById("resizeDownload")
+
+d.href=url
+d.download="resized.jpg"
+d.innerHTML="Download"
+d.style.display="block"
+
+}
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+
+function compressImage(){
+
+let file=document.getElementById("compressUpload").files[0]
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+let img=new Image()
+img.src=e.target.result
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+let ctx=canvas.getContext("2d")
+
+canvas.width=img.width
+canvas.height=img.height
+
+ctx.drawImage(img,0,0)
+
+canvas.toBlob(function(blob){
+
+let url=URL.createObjectURL(blob)
+
+document.getElementById("compressPreview").src=url
+
+let d=document.getElementById("compressDownload")
+
+d.href=url
+d.download="compressed.jpg"
+d.innerHTML="Download"
+d.style.display="block"
+
+},"image/jpeg",0.6)
+
+}
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+
+function convertImage(){
+
+let file=document.getElementById("convertUpload").files[0]
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+let img=new Image()
+img.src=e.target.result
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+let ctx=canvas.getContext("2d")
+
+canvas.width=img.width
+canvas.height=img.height
+
+ctx.drawImage(img,0,0)
+
+let url=canvas.toDataURL("image/png")
+
+document.getElementById("convertPreview").src=url
+
+let d=document.getElementById("convertDownload")
+
+d.href=url
+d.download="converted.png"
+d.innerHTML="Download"
+d.style.display="block"
+
+}
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+</script>
+
+</body>
+</html>
